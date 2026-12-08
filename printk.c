@@ -72,6 +72,10 @@ void printk(const char *fmt, ...)
 			printint(va_arg(ap, int32_t), 10, 1);
 		else if (ch_0 == 'p')
 			printptr(va_arg(ap, uint64_t));
+		else if (ch_0 == 'l' && ch_1 == 'x')
+			printint(va_arg(ap, uint64_t), 16, 0);
+		else if (ch_0 == 'x')
+			printint(va_arg(ap, uint32_t), 16, 0);
 		else if (ch_0 == '%')
 			uputchar(ch_0);
 		else if (ch_0 == 0)
