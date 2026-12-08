@@ -64,6 +64,8 @@ void printk(const char *fmt, ...)
 
 		if (ch_0 == 'd')
 			printint(va_arg(ap, int), 10, 1);
+		else if (ch_0 == 's')
+			printk(va_arg(ap, char *));
 		else if (ch_0 == 'l' && ch_1 == 'u')
 			printint(va_arg(ap, uint64_t), 10, 0);
 		else if (ch_0 == 'l')
@@ -87,4 +89,11 @@ void printk(const char *fmt, ...)
 		}
 	}
 	va_end(ap);
+}
+
+void panic(const char *str)
+{
+	printk("Kernel panic: %s", str);
+	while (1)
+		;
 }

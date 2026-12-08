@@ -13,4 +13,4 @@
 #define LSR_TX_IDLE (1 << 5)
 
 void uart_putchar(char ch);
-void uart_write(char *str);
+void uart_write(const char *str);
