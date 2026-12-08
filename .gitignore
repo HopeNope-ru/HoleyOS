@@ -7,6 +7,9 @@
 *.obj
 *.elf
 
+# Linker file
+*.ld
+
 # Linker output
 *.ilk
 *.map
