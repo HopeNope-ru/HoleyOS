@@ -56,3 +56,10 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# cmake build
+build/
+build-debug/
+build
+build-debug
+compile_commands.json
