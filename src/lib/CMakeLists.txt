@@ -1,7 +1,10 @@
 list(APPEND CMAKE_MESSAGE_CONTEXT "libs") # when enabled by the cmake --log-context
 message(STATUS "proccessed libs...")
 
-add_library(libs STATIC dtb.c)
+add_library(libs STATIC 
+    dtb.c
+    common.c
+)
 
 target_link_libraries(libs PRIVATE arch_config)
 

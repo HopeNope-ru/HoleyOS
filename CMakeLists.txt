@@ -56,11 +56,27 @@ set_target_properties(kernel PROPERTIES
     SUFFIX ".elf"
 )
 
-target_include_directories(kernel PRIVATE
-    ${CMAKE_SOURCE_DIR}/src/include
-)
 
+set(include ${CMAKE_SOURCE_DIR}/src/include)
+
+target_include_directories(kernel PRIVATE
+    # ${CMAKE_SOURCE_DIR}/src/include
+    ${include}
+)
 
 add_subdirectory("${CMAKE_SOURCE_DIR}/src/arch/${arch}")
 add_subdirectory("${CMAKE_SOURCE_DIR}/src/drivers")
 add_subdirectory("${CMAKE_SOURCE_DIR}/src/lib")
+
+message(CHECK_START "QEMU command")
+if(NOT qemu_executable)
+    message(CHECK_FAIL "not found qemu_executable")
+    message(FATAL_ERROR 
+    "define variable in src/${arch}/CMakeLists.txt qemu_executable:\n"
+    "  set(qemu_executable \"qemu-command-exec\" PARENT_SCOPE)"
+    )
+else()
+    message(CHECK_PASS "found qemu_executable")
+endif()
+
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/${arch}/command-runner-build.cmake")

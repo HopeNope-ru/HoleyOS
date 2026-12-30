@@ -1,6 +1,8 @@
 list(APPEND CMAKE_MESSAGE_CONTEXT ${arch}) # when enabled by the cmake --log-context
 message(STATUS "proccessed ${arch}...")
 
+set(qemu_executable "qemu-system-riscv64" PARENT_SCOPE)
+
 add_library(arch_config INTERFACE)
 
 target_compile_options(arch_config INTERFACE
